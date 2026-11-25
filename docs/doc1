@@ -5,3 +5,21 @@ All the web pages were initially built using AI. As I work on each page, I plan 
 The AI-generated pages look very professional and follow industry-level design practices, so I hope to learn something from studying their structure and code. I might even rebuild some of the pages myself once I have a better understanding of how everything works.
 
 Right now, the pages contain a lot of dummy text and sample data, which I will gradually remove or replace as I continue developing the project.
+
+NOV 24
+
+Since my last documentation on November 16, I have been focusing on the backend development of FinTrack, particularly user registration, authentication, and email verification.
+
+I started integrating PHP and MySQL into the project using XAMPP. I reorganized the project to follow the Model-View-Controller (MVC) architecture, separating the database operations, application logic, and user interface. This helped me understand how different files communicate with each other and why separating responsibilities is important in web development.
+
+I implemented user registration with input validation, password hashing, and prepared SQL statements to prevent SQL injection. While working on registration, I also learned about cookies, sessions, CSRF tokens, and how a server identifies users across multiple HTTP requests. I created a separate Session class so that session management can be reused throughout the application instead of repeating the same code in every file.
+
+Another major development was integrating email functionality using PHPMailer and Gmail SMTP. I learned how Composer manages external PHP libraries and how SMTP is used to send emails. During implementation, I encountered several errors related to SMTP connections, authentication, incorrect configuration values, and environment variables. Troubleshooting these errors helped me better understand how PHP communicates with external servers.
+
+I also started using a `.env` file to store sensitive credentials instead of hardcoding passwords directly into PHP files. I installed the PHP dotenv library and learned how environment variables can be loaded and accessed within the application.
+
+Currently, I am working on email verification using a One-Time Password (OTP). I created a separate OTPService class responsible for generating, sending, storing, and verifying six-digit codes. The verification mechanism is designed to include a ten-minute expiration period, a maximum of three incorrect attempts, and hashed OTP storage.
+
+I have also started developing the OTP verification page by reusing the existing login page layout. I am trying to write and modify more of the code myself rather than completely relying on AI-generated code. Although this takes more time, it helps me understand the application structure, PHP syntax, object-oriented programming, and the relationship between the frontend and backend.
+
+My next steps are to complete the OTP verification process, update the user's verification status in the database, implement OTP resend functionality, and develop the login and logout systems. Once authentication is complete, I will focus on protecting private pages and implementing the core financial management features of FinTrack.
