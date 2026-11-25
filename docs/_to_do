@@ -1,1 +1,4 @@
-1. user authentication using email and password and also option for google acount
+1. user authentication using email and password and also option for google acount [50% done]
+2. redesign rest of view for simpler one
+3. upsate the verified column on mysql after otp verified
+4. login and forget password
