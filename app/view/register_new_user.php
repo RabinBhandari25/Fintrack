@@ -10,9 +10,9 @@
 
     <title>Create an account | FinTrack</title>
 
-    <link rel="stylesheet" href="../assets/css/reset.css">
-    <link rel="stylesheet" href="../assets/css/login.css">
-    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="/Fintrack/public/assets/css/reset.css">
+    <link rel="stylesheet" href="/Fintrack/public/assets/css/login.css">
+    <link rel="stylesheet" href="/Fintrack/public/assets/css/global.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 
@@ -58,10 +58,44 @@
             </div>
 
         </div>
+
+        <!-- right side registration -->
         <div class="login_auth">
+
+        <div id="registration_dialog">
+            <?php if ($success): ?>
+                <p class="success_registration" role="status">
+                    Account created successfully!
+                </p>
+            <?php endif; ?>
+
+            <?php if ($errors !== []): ?>
+                <div role="alert">
+                    <?php foreach ($errors as $error): ?>
+                        <p class="error_registration">
+                            <?= htmlspecialchars(
+                                $error,
+                                ENT_QUOTES,
+                                'UTF-8'
+                            ) ?>
+                        </p>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </div>
             <div class="input_field_area">
+            <form action="register.php" method="POST"> 
                 <h1><b>Create Account</b></h1>
                 <p>Get started with clear view of your financial world.</p>
+
+                <input
+                type="hidden"
+                name="csrf_token"
+                value="<?= htmlspecialchars(
+                    $_SESSION['csrf_token'],
+                    ENT_QUOTES,
+                    'UTF-8'
+                ) ?>">
 
                 <br> <br>
                 <div class="input_same_line">
@@ -73,6 +107,11 @@
                         name="first_name"
                         type="text"
                         placeholder="Jensen"
+                        value="<?= htmlspecialchars(
+                        $old['first_name'] ?? '',
+                        ENT_QUOTES,
+                        'UTF-8'
+                        ) ?>"
                         required
                         >
                     </div>
@@ -81,9 +120,14 @@
                         <br>
                         <input
                         id="last_name"
-                        type="last_name"
+                        type="text"
                         name="last_name"
                         placeholder="Huang"
+                        value="<?= htmlspecialchars(
+                        $old['last_name'] ?? '',
+                        ENT_QUOTES,
+                        'UTF-8'
+                         ) ?>"
                         required
                         >
                     </div>
@@ -99,6 +143,11 @@
                 placeholder="your@mail.com"
                 required
                 autocomplete="email"
+                value="<?= htmlspecialchars(
+                $old['email'] ?? '',
+                ENT_QUOTES,
+                'UTF-8'
+                 ) ?>"
                 >
                 <br>
                 <div class="login-divider"></div> 
@@ -111,18 +160,22 @@
                 type="password"
                 name="password"
                 placeholder="********"
+
                 required
                 >
+                <br>
                 <br>
                 <p>Confirm password</p>
                 <br>
                 <input
-                id="password"
+                id="confirm_password"
                 type="password"
-                name="password"
+                name="confirm_password"
                 placeholder="********"
+
                 required
                 >
+                <br>
                 <br>
                 <button>
                     <i class="fa-regular fa-circle-user"></i>
@@ -130,14 +183,11 @@
                 </button>
                 <br>
 
-                <div>Already have an account ? <a href="login.html">Sign In</a></div>
-                
-
-                
+                <div>Already have an account ? <a href="/Fintrack/app/view/login.php">Sign In</a></div>
+                </form>
             </div>
         </div>
-
-    </main>
+</main>
 
 </body>
 </html>

@@ -10,9 +10,9 @@
 
     <title>Welcome back | FinTrack</title>
 
-    <link rel="stylesheet" href="../assets/css/reset.css">
-    <link rel="stylesheet" href="../assets/css/login.css">
-    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../../public/assets/css/reset.css">
+    <link rel="stylesheet" href="../../public/assets/css/login.css">
+    <link rel="stylesheet" href="../../public/assets/css/global.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
 </head>
@@ -87,7 +87,7 @@
                 required
                 >
                 <br>
-                <a href="forgot-password.html">Forget password?</a>
+                <a href="forgot-password.php">Forget password?</a>
                 <br>
                 <button> Log in</button>
                 <br>
@@ -99,10 +99,10 @@
                 <br>
                 <br>
 
-                <div>New to FinTrack ? <a href="register.html">Create an account</a></div>
+                <div>New to FinTrack ? <a href="/Fintrack/public/register.php">Create an account</a></div>
                 
 
-                <a href="dashboard.html">door</a>
+                <a href="dashboard.php">door</a>
                 
             </div>
         </div>

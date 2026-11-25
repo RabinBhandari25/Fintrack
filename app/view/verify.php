@@ -6,24 +6,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#6858de">
-    <meta name="description" content="FinTrack academic financial management UI prototype - Forgot your password?">
+    <meta name="description" content="FinTrack academic financial management UI prototype - Welcome back">
 
-    <title>Forgot your password? | FinTrack</title>
+    <title>Welcome back | FinTrack</title>
 
-    <link rel="stylesheet" href="../assets/css/reset.css">
-    <link rel="stylesheet" href="../assets/css/login.css">
-    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../../public/assets/css/reset.css">
+    <link rel="stylesheet" href="../../public/assets/css/login.css">
+    <link rel="stylesheet" href="../../public/assets/css/global.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
 </head>
 
 <body>
     <main>
+
+        <!-- left side of login page -->
         <div class="login_intro">
             <div class="intro_name">
                 <i class="fa-solid fa-hand-holding-dollar"></i>
                 <div>FinTrack.</div>
             </div>
-    
+
             <div class="intro_detail">
                 <p>YOUR MONEY, MADE SIMPLE</p>
                 <h1>A clearer picture of your money.</h1>
@@ -54,39 +57,31 @@
             <div>
                 Built for financial clarity.
             </div>
+
         </div>
         <div class="login_auth">
             <div class="input_field_area">
-                <h1>Forgot the password?</h1>
-                <br>
-                <p>Enter your email address to preview the password recovery flow.</p>
-                <br>
-                <br>
-                <p>Email</p>
-                <br>
-                <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="your@mail.com"
-                required
-                autocomplete="email"
-                >
-                <br><br>
-                <button>Request reset link</button>
-                <br>
-                <div>
-                    <a href="login.html">
-                        <i class="fa-solid fa-arrow-up fa-rotate-270"></i>
-                        Back to sign in
-                    </a>
-                </div>
-    
+                <form action="/Fintrack/public/otp_verify.php" method="POST">
+                    <h1><b>Verify your email </b></h1>
+                    <br>
+                    <p>A 6 digit opt has been sent to your email address.</p>
+                    <br>
+                    <input 
+                    type="text"
+                    id="entered_otp"
+                    name="entered_otp"
+                    placeholder="Enter the OTP"
+                    >
+                    <br>
+                    <br>
+                    <button type="submit">Submit</button>
+                    <br>
+                </form>
             </div>
-    
+            <a href="/Fintrack/public/otp_verify.php">Resend the opt.</a>
         </div>
-    
 
     </main>
+    
 </body>
 </html>

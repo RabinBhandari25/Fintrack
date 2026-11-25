@@ -6,9 +6,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#6858de">
-    <meta name="description" content="FinTrack academic financial management UI prototype - Transactions">
+    <meta name="description" content="FinTrack academic financial management UI prototype - Account Details">
 
-    <title>Transactions | FinTrack</title>
+    <title>Account Details | FinTrack</title>
 
     <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
     <link rel="stylesheet" href="../assets/css/main.css">
@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="../assets/css/layout.css">
 </head>
 
-<body data-page="transactions">
+<body data-page="account-details">
 
     <div class="app-shell">
 
@@ -24,7 +24,7 @@
 
         <aside class="sidebar" id="app-sidebar">
 
-            <a href="dashboard.html" class="brand">
+            <a href="dashboard.php" class="brand">
                 <span class="brand-mark">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-trending"></use>
@@ -37,7 +37,7 @@
 
                 <div class="nav-heading">OVERVIEW</div>
 
-                <a class="nav-item " href="dashboard.html">
+                <a class="nav-item " href="dashboard.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-grid"></use>
                     </svg>
@@ -46,28 +46,28 @@
 
                 <div class="nav-heading">BANKING</div>
 
-                <a class="nav-item " href="accounts.html">
+                <a class="nav-item active" href="accounts.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-wallet"></use>
                     </svg>
                     <span>My Accounts</span>
                 </a>
 
-                <a class="nav-item active" href="transactions.html" aria-current="page">
+                <a class="nav-item " href="transactions.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-receipt"></use>
                     </svg>
                     <span>Transactions</span>
                 </a>
 
-                <a class="nav-item " href="transfers.html">
+                <a class="nav-item " href="transfers.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-transfer"></use>
                     </svg>
                     <span>Transfers</span>
                 </a>
 
-                <a class="nav-item " href="income-expenses.html">
+                <a class="nav-item " href="income-expenses.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-pie"></use>
                     </svg>
@@ -76,14 +76,14 @@
 
                 <div class="nav-heading">INVESTMENTS</div>
 
-                <a class="nav-item " href="portfolio.html">
+                <a class="nav-item " href="portfolio.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-trending"></use>
                     </svg>
                     <span>Portfolio</span>
                 </a>
 
-                <a class="nav-item " href="trading.html">
+                <a class="nav-item " href="trading.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-candles"></use>
                     </svg>
@@ -92,7 +92,7 @@
 
                 <div class="nav-heading">INSIGHTS</div>
 
-                <a class="nav-item " href="reports.html">
+                <a class="nav-item " href="reports.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-chart"></use>
                     </svg>
@@ -101,14 +101,14 @@
 
                 <div class="nav-heading">ACCOUNT</div>
 
-                <a class="nav-item " href="profile.html">
+                <a class="nav-item " href="profile.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-user"></use>
                     </svg>
                     <span>Profile</span>
                 </a>
 
-                <a class="nav-item " href="admin.html">
+                <a class="nav-item " href="admin.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-shield"></use>
                     </svg>
@@ -119,14 +119,14 @@
 
             <div class="sidebar-footer">
 
-                <a href="login.html" class="nav-item">
+                <a href="login.php" class="nav-item">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-logout"></use>
                     </svg>
                     <span>Back to login</span>
                 </a>
 
-                <a href="profile.html" class="sidebar-user">
+                <a href="profile.php" class="sidebar-user">
                     <span class="avatar">AM</span>
                     <span>
                         <span class="username">Alex Morgan</span>
@@ -157,7 +157,7 @@
                     </button>
 
                     <div class="breadcrumb">
-                        Workspace &nbsp;/&nbsp; <b>Transactions</b>
+                        Workspace &nbsp;/&nbsp; <b>Account Details</b>
                     </div>
 
                 </div>
@@ -186,7 +186,11 @@
                         </svg>
                     </button>
 
-                    <a href="profile.html" aria-label="Open profile" class="avatar top-avatar">AM</a>
+                    <a
+                        href="profile.php"
+                        aria-label="Open profile"
+                        class="avatar top-avatar"
+                    >AM</a>
 
                 </div>
 
@@ -204,129 +208,199 @@
                 <div class="page-head">
 
                     <div>
-                        <h1>Transactions</h1>
-                        <p>Review your financial activity across accounts.</p>
+                        <h1>Account Details</h1>
+                        <p>Everyday Checking · Demo Bank · Account ending in 2048.</p>
                     </div>
 
                     <div class="page-actions">
-                        <button
-                            class="btn btn-primary"
-                            type="button"
-                            data-toast="Transaction creation will be implemented with PHP and MySQL in Part 3."
-                        >
+                        <a class="btn btn-outline" href="accounts.php">
                             <svg class="icon " aria-hidden="true">
-                                <use href="../assets/icons/sprite.svg#i-plus"></use>
+                                <use href="../assets/icons/sprite.svg#i-arrow-right"></use>
                             </svg>
-                            Add transaction
-                        </button>
+                            Back to accounts
+                        </a>
                     </div>
 
                 </div>
 
+                <!-- Account Statistics -->
                 <div class="grid three">
 
                     <div class="card stat-card">
-
                         <div class="stat-label">
-                            Transactions
+                            Current balance
                             <svg class="icon " aria-hidden="true">
-                                <use href="../assets/icons/sprite.svg#i-receipt"></use>
+                                <use href="../assets/icons/sprite.svg#i-wallet"></use>
                             </svg>
                         </div>
-
-                        <div class="stat-value">12</div>
-                        <div class="stat-sub"> Recent sample entries</div>
-
+                        <div class="stat-value">$8,420.55</div>
+                        <div class="stat-sub"> Everyday Checking · 2048</div>
                     </div>
 
                     <div class="card stat-card">
-
                         <div class="stat-label">
-                            Deposits
+                            Money in this month
                             <svg class="icon " aria-hidden="true">
                                 <use href="../assets/icons/sprite.svg#i-arrow-down"></use>
                             </svg>
                         </div>
-
-                        <div class="stat-value">+$3,772.00</div>
-                        <div class="stat-sub"> Selected sample period</div>
-
+                        <div class="stat-value">+$3,240.00</div>
+                        <div class="stat-sub"> Payroll and freelance</div>
                     </div>
 
                     <div class="card stat-card">
-
                         <div class="stat-label">
-                            Withdrawals
+                            Money out this month
                             <svg class="icon " aria-hidden="true">
                                 <use href="../assets/icons/sprite.svg#i-arrow-up"></use>
                             </svg>
                         </div>
-
-                        <div class="stat-value">−$2,773.87</div>
-                        <div class="stat-sub"> Selected sample period</div>
-
+                        <div class="stat-value">−$2,151.03</div>
+                        <div class="stat-sub"> Expenses and transfers</div>
                     </div>
 
                 </div>
 
+                <!-- Balance History and Account Information -->
+                <div class="grid asym section-gap">
+
+                    <section class="card pad ">
+
+                        <header class="card-head">
+                            <div>
+                                <h2>Balance history</h2>
+                                <p>Everyday Checking · Past six months</p>
+                            </div>
+                        </header>
+
+                        <svg
+                            role="img"
+                            aria-label="Illustrative financial trend from June to November"
+                            viewBox="0 0 720 185"
+                            class="chart-area"
+                            preserveAspectRatio="xMidYMid meet"
+                        >
+                            <defs>
+                                <linearGradient
+                                    id="areaFill"
+                                    x1="0"
+                                    y1="0"
+                                    x2="0"
+                                    y2="1"
+                                >
+                                    <stop
+                                        offset="0"
+                                        stop-color="#6858de"
+                                        stop-opacity=".17"
+                                    />
+                                    <stop
+                                        offset="1"
+                                        stop-color="#6858de"
+                                        stop-opacity="0"
+                                    />
+                                </linearGradient>
+                            </defs>
+
+                            <path d="M28 20 H690" stroke="#edf0f6" stroke-width="1" stroke-dasharray="4 6"/>
+                            <path d="M28 64.33333333333334 H690" stroke="#edf0f6" stroke-width="1" stroke-dasharray="4 6"/>
+                            <path d="M28 108.66666666666667 H690" stroke="#edf0f6" stroke-width="1" stroke-dasharray="4 6"/>
+                            <path d="M28 153 H690" stroke="#edf0f6" stroke-width="1" stroke-dasharray="4 6"/>
+
+                            <path
+                                d="M28.0,99.8 L88.2,89.2 L148.4,82.5 L208.5,90.5 L268.7,75.9 L328.9,79.8 L389.1,70.5 L449.3,63.9 L509.5,71.9 L569.6,55.9 L629.8,61.2 L690.0,51.9 L690,153 L28,153 Z"
+                                fill="url(#areaFill)"
+                            />
+
+                            <path
+                                d="M28.0,99.8 L88.2,89.2 L148.4,82.5 L208.5,90.5 L268.7,75.9 L328.9,79.8 L389.1,70.5 L449.3,63.9 L509.5,71.9 L569.6,55.9 L629.8,61.2 L690.0,51.9"
+                                fill="none"
+                                stroke="#6858de"
+                                stroke-width="3.4"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+
+                            <circle
+                                cx="690.0"
+                                cy="51.9"
+                                r="5"
+                                fill="#6858de"
+                                stroke="white"
+                                stroke-width="3"
+                            />
+
+                            <text x="28.0" y="180" fill="#9ca5b5" font-size="11" text-anchor="middle">Jun</text>
+                            <text x="160.4" y="180" fill="#9ca5b5" font-size="11" text-anchor="middle">Jul</text>
+                            <text x="292.8" y="180" fill="#9ca5b5" font-size="11" text-anchor="middle">Aug</text>
+                            <text x="425.2" y="180" fill="#9ca5b5" font-size="11" text-anchor="middle">Sep</text>
+                            <text x="557.6" y="180" fill="#9ca5b5" font-size="11" text-anchor="middle">Oct</text>
+                            <text x="690.0" y="180" fill="#9ca5b5" font-size="11" text-anchor="middle">Nov</text>
+
+                        </svg>
+
+                    </section>
+
+                    <section class="card pad ">
+
+                        <header class="card-head">
+                            <div>
+                                <h2>Account information</h2>
+                                <p>Demo account · Not connected to any bank</p>
+                            </div>
+                        </header>
+
+                        <div class="info-row">
+                            <span class="label">Account type</span>
+                            <strong>Checking</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="label">Nickname</span>
+                            <strong>Everyday Checking</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="label">Account number</span>
+                            <strong>•••• 2048</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="label">Currency</span>
+                            <strong>CAD</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="label">Connection</span>
+                            <strong>Demo / Manual</strong>
+                        </div>
+
+                        <div class="section-gap">
+                            <a class="btn btn-primary" href="transfers.php">
+                                <svg class="icon " aria-hidden="true">
+                                    <use href="../assets/icons/sprite.svg#i-transfer"></use>
+                                </svg>
+                                Preview transfer
+                            </a>
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- Account Transactions -->
                 <div class="section-gap">
 
                     <section class="card pad ">
 
                         <header class="card-head">
                             <div>
-                                <h2>Transaction activity</h2>
-                                <p>Search and filter fictional activity</p>
+                                <h2>Account transactions</h2>
+                                <p>Payments and deposits for this account</p>
                             </div>
+                            <a class="text-link" href="transactions.php">
+                                View transaction history →
+                            </a>
                         </header>
-
-                        <div class="control-row">
-
-                            <div class="filter-row">
-
-                                <label>
-                                    <span class="sr-only">Search transactions</span>
-                                    <input
-                                        class="form-control"
-                                        style="width:235px"
-                                        type="search"
-                                        id="transactions-search"
-                                        data-table-search
-                                        placeholder="Search transactions..."
-                                    >
-                                </label>
-
-                                <select
-                                    class="form-control"
-                                    id="transactions-category"
-                                    data-category-filter
-                                    aria-label="Filter transaction category"
-                                >
-                                    <option value="">All categories</option>
-                                    <option value="groceries">Groceries</option>
-                                    <option value="salary">Salary</option>
-                                    <option value="housing">Housing</option>
-                                    <option value="transfer">Transfer</option>
-                                    <option value="dining">Dining</option>
-                                    <option value="subscriptions">Subscriptions</option>
-                                    <option value="transport">Transport</option>
-                                    <option value="investments">Investments</option>
-                                </select>
-
-                            </div>
-
-                            <button
-                                class="btn btn-outline"
-                                type="button"
-                                id="export-transactions"
-                            >
-                                <svg class="icon " aria-hidden="true">
-                                    <use href="../assets/icons/sprite.svg#i-download"></use>
-                                </svg>
-                                Export sample CSV
-                            </button>
-
-                        </div>
 
                         <div class="table-wrap">
 
@@ -418,30 +492,6 @@
 
                                     <tr
                                         data-filter-row
-                                        data-search="streamflix subscriptions rewards visa nov 10, 2026"
-                                        data-category="subscriptions"
-                                    >
-                                        <td>
-                                            <div class="table-account">
-                                                <span class="table-icon amber">
-                                                    <svg class="icon " aria-hidden="true">
-                                                        <use href="../assets/icons/sprite.svg#i-receipt"></use>
-                                                    </svg>
-                                                </span>
-                                                <div>
-                                                    <div class="item-title">StreamFlix</div>
-                                                    <div class="item-sub">Subscriptions</div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>Nov 10, 2026</td>
-                                        <td>Rewards Visa</td>
-                                        <td><span class="pill success">Completed</span></td>
-                                        <td class="amount ">−$16.99</td>
-                                    </tr>
-
-                                    <tr
-                                        data-filter-row
                                         data-search="savings transfer transfer everyday checking nov 08, 2026"
                                         data-category="transfer"
                                     >
@@ -462,102 +512,6 @@
                                         <td>Everyday Checking</td>
                                         <td><span class="pill success">Completed</span></td>
                                         <td class="amount ">−$500.00</td>
-                                    </tr>
-
-                                    <tr
-                                        data-filter-row
-                                        data-search="savings transfer transfer high-yield savings nov 08, 2026"
-                                        data-category="transfer"
-                                    >
-                                        <td>
-                                            <div class="table-account">
-                                                <span class="table-icon blue">
-                                                    <svg class="icon " aria-hidden="true">
-                                                        <use href="../assets/icons/sprite.svg#i-transfer"></use>
-                                                    </svg>
-                                                </span>
-                                                <div>
-                                                    <div class="item-title">Savings Transfer</div>
-                                                    <div class="item-sub">Transfer</div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>Nov 08, 2026</td>
-                                        <td>High-Yield Savings</td>
-                                        <td><span class="pill success">Completed</span></td>
-                                        <td class="amount text-positive">+$500.00</td>
-                                    </tr>
-
-                                    <tr
-                                        data-filter-row
-                                        data-search="coffee corner dining rewards visa nov 06, 2026"
-                                        data-category="dining"
-                                    >
-                                        <td>
-                                            <div class="table-account">
-                                                <span class="table-icon amber">
-                                                    <svg class="icon " aria-hidden="true">
-                                                        <use href="../assets/icons/sprite.svg#i-wallet"></use>
-                                                    </svg>
-                                                </span>
-                                                <div>
-                                                    <div class="item-title">Coffee Corner</div>
-                                                    <div class="item-sub">Dining</div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>Nov 06, 2026</td>
-                                        <td>Rewards Visa</td>
-                                        <td><span class="pill success">Completed</span></td>
-                                        <td class="amount ">−$8.70</td>
-                                    </tr>
-
-                                    <tr
-                                        data-filter-row
-                                        data-search="etf dividend investments investment account nov 05, 2026"
-                                        data-category="investments"
-                                    >
-                                        <td>
-                                            <div class="table-account">
-                                                <span class="table-icon mint">
-                                                    <svg class="icon " aria-hidden="true">
-                                                        <use href="../assets/icons/sprite.svg#i-trending"></use>
-                                                    </svg>
-                                                </span>
-                                                <div>
-                                                    <div class="item-title">ETF Dividend</div>
-                                                    <div class="item-sub">Investments</div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>Nov 05, 2026</td>
-                                        <td>Investment Account</td>
-                                        <td><span class="pill success">Completed</span></td>
-                                        <td class="amount text-positive">+$32.00</td>
-                                    </tr>
-
-                                    <tr
-                                        data-filter-row
-                                        data-search="shell station transport rewards visa nov 04, 2026"
-                                        data-category="transport"
-                                    >
-                                        <td>
-                                            <div class="table-account">
-                                                <span class="table-icon blue">
-                                                    <svg class="icon " aria-hidden="true">
-                                                        <use href="../assets/icons/sprite.svg#i-wallet"></use>
-                                                    </svg>
-                                                </span>
-                                                <div>
-                                                    <div class="item-title">Shell Station</div>
-                                                    <div class="item-sub">Transport</div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>Nov 04, 2026</td>
-                                        <td>Rewards Visa</td>
-                                        <td><span class="pill success">Completed</span></td>
-                                        <td class="amount ">−$72.35</td>
                                     </tr>
 
                                     <tr
@@ -638,14 +592,6 @@
 
                         </div>
 
-                        <p
-                            class="small muted hide"
-                            id="filter-empty"
-                            style="padding:22px;text-align:center"
-                        >
-                            No transactions match those filters.
-                        </p>
-
                     </section>
 
                 </div>
@@ -660,7 +606,12 @@
 
     </div>
 
-    <div class="toast hide" id="toast" role="status" aria-live="polite"></div>
+    <div
+        class="toast hide"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
 
     <script src="../assets/js/app.js" defer></script>
 

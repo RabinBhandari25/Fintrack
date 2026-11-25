@@ -1,0 +1,60 @@
+<?php
+
+require_once __DIR__ . '/mail.php';
+class OTPService
+{
+    public static function generate(): string
+    {
+        return (string) random_int(100000, 999999);
+    }
+
+    public static function set_opt_attribute(){
+        $otp = self::generate();
+        $_SESSION['otp'] = $otp;
+        $_SESSION['otp_expires_at'] = time() + 600;
+        $_SESSION['otp_attempts'] = 0;
+    }
+
+    public static function send(): void {
+
+        $email = $_SESSION["pending_email"];
+        self::set_opt_attribute();
+        $otp = $_SESSION["otp"];
+        MailService::send(
+            $email,
+            'FinTrack - Email Verification',
+            "Your verification code is: $otp\n"
+            . "This OTP will expire i 10 min."
+        );
+
+    }
+
+    public static function verify(string $enteredOtp){
+        if (
+            !isset($_SESSION['otp']) ||
+            time() >= $_SESSION['otp_expires_at'] ||
+            $_SESSION['otp_attempts'] >= 3
+        ) {
+            echo "OTP expired or invalid.";
+
+        } elseif (
+            is_string($enteredOtp) &&
+            hash_equals($_SESSION['otp'], $enteredOtp)
+        ) {
+            unset(
+                $_SESSION['otp'],
+                $_SESSION['otp_expires_at'],
+                $_SESSION['otp_attempts']
+            );
+
+            echo "Email verified successfully!";
+
+        } else {
+            $_SESSION['otp_attempts']++;
+
+            echo "Incorrect OTP!";
+        }
+    }
+}
+
+?>

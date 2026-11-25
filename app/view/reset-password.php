@@ -190,7 +190,7 @@
                     No password was changed. Real resets require a single-use, expiring token validated by PHP.
                 </div>
 
-                <a class="auth-back" href="login.html">
+                <a class="auth-back" href="login.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-arrow-right"></use>
                     </svg>

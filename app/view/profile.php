@@ -24,7 +24,7 @@
 
         <aside class="sidebar" id="app-sidebar">
 
-            <a href="dashboard.html" class="brand">
+            <a href="dashboard.php" class="brand">
                 <span class="brand-mark">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-trending"></use>
@@ -37,7 +37,7 @@
 
                 <div class="nav-heading">OVERVIEW</div>
 
-                <a class="nav-item " href="dashboard.html">
+                <a class="nav-item " href="dashboard.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-grid"></use>
                     </svg>
@@ -46,28 +46,28 @@
 
                 <div class="nav-heading">BANKING</div>
 
-                <a class="nav-item " href="accounts.html">
+                <a class="nav-item " href="accounts.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-wallet"></use>
                     </svg>
                     <span>My Accounts</span>
                 </a>
 
-                <a class="nav-item " href="transactions.html">
+                <a class="nav-item " href="transactions.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-receipt"></use>
                     </svg>
                     <span>Transactions</span>
                 </a>
 
-                <a class="nav-item " href="transfers.html">
+                <a class="nav-item " href="transfers.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-transfer"></use>
                     </svg>
                     <span>Transfers</span>
                 </a>
 
-                <a class="nav-item " href="income-expenses.html">
+                <a class="nav-item " href="income-expenses.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-pie"></use>
                     </svg>
@@ -76,14 +76,14 @@
 
                 <div class="nav-heading">INVESTMENTS</div>
 
-                <a class="nav-item " href="portfolio.html">
+                <a class="nav-item " href="portfolio.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-trending"></use>
                     </svg>
                     <span>Portfolio</span>
                 </a>
 
-                <a class="nav-item " href="trading.html">
+                <a class="nav-item " href="trading.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-candles"></use>
                     </svg>
@@ -92,7 +92,7 @@
 
                 <div class="nav-heading">INSIGHTS</div>
 
-                <a class="nav-item " href="reports.html">
+                <a class="nav-item " href="reports.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-chart"></use>
                     </svg>
@@ -101,14 +101,14 @@
 
                 <div class="nav-heading">ACCOUNT</div>
 
-                <a class="nav-item active" href="profile.html" aria-current="page">
+                <a class="nav-item active" href="profile.php" aria-current="page">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-user"></use>
                     </svg>
                     <span>Profile</span>
                 </a>
 
-                <a class="nav-item " href="admin.html">
+                <a class="nav-item " href="admin.php">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-shield"></use>
                     </svg>
@@ -119,14 +119,14 @@
 
             <div class="sidebar-footer">
 
-                <a href="login.html" class="nav-item">
+                <a href="login.php" class="nav-item">
                     <svg class="icon " aria-hidden="true">
                         <use href="../assets/icons/sprite.svg#i-logout"></use>
                     </svg>
                     <span>Back to login</span>
                 </a>
 
-                <a href="profile.html" class="sidebar-user">
+                <a href="profile.php" class="sidebar-user">
                     <span class="avatar">AM</span>
                     <span>
                         <span class="username">Alex Morgan</span>
@@ -186,7 +186,7 @@
                         </svg>
                     </button>
 
-                    <a href="profile.html" aria-label="Open profile" class="avatar top-avatar">AM</a>
+                    <a href="profile.php" aria-label="Open profile" class="avatar top-avatar">AM</a>
 
                 </div>
 
@@ -320,7 +320,7 @@
                                     <p class="small muted">Change your account password</p>
                                 </div>
 
-                                <a href="reset-password.html" class="btn btn-outline btn-sm">
+                                <a href="reset-password.php" class="btn btn-outline btn-sm">
                                     Preview reset
                                 </a>
 
@@ -401,7 +401,7 @@
                             These functions require a secure PHP backend.
                         </p>
 
-                        <a class="btn btn-outline" href="login.html">
+                        <a class="btn btn-outline" href="login.php">
                             <svg class="icon " aria-hidden="true">
                                 <use href="../assets/icons/sprite.svg#i-logout"></use>
                             </svg>

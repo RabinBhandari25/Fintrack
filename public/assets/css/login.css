@@ -2,9 +2,7 @@ main{
     display: flex;
     flex-direction: row;
 }
-/* main *{
-    border: 1px solid black;;
-} */
+
 .login_intro,
 .login_auth {
     box-sizing: border-box;
@@ -130,8 +128,11 @@ main{
 
 .login_auth{
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 16px;
+
 }
 .input_field_area{
     width: min(100%, 24rem);
@@ -143,7 +144,6 @@ main{
     h1{
         font-size: 48px;
         font-weight: 500;
-        text-align: center;
     }
 
     input{
@@ -220,4 +220,31 @@ main{
 
 .input_same_line > div > p {
     text-align: start;
+}
+
+#registration_dialog {
+    width: min(100%, 24rem);
+}
+
+#registration_dialog:empty {
+    display: none;
+}
+
+.success_registration {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 16px;
+}
+
+.error_registration {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 16px;
+    margin-bottom: 8px;
 }
