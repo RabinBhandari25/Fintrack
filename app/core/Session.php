@@ -71,27 +71,27 @@ class Session
 
     public static function restoreSession(): bool{
 
-        // self::start();
-        // $token = $_COOKIE['remember_token'] ?? '';
+        self::start();
+        $token = $_COOKIE['remember_token'] ?? '';
 
-        // if (!is_string($token) || $token === '') {
-        //     return false;
-        // }
+        if (!is_string($token) || $token === '') {
+            return false;
+        }
 
-        // $record = RememberTokens::find($token);
-        // if (!$record) {
-        //     return false;
-        // }
-        // session_regenerate_id(true);
+        $record = RememberTokens::find($token);
+        if (!$record) {
+            return false;
+        }
+        session_regenerate_id(true);
 
-        // $_SESSION = [
-        //     'user_id' => (int) $record['user_id'],
-        //     'csrf_token' => bin2hex(random_bytes(32))
-        // ];
+        $_SESSION = [
+            'user_id' => (int) $record['user_id'],
+            'csrf_token' => bin2hex(random_bytes(32))
+        ];
 
-        // return true;
-        header('Location: /Fintrack/app/view/forgot-password.php', true, 303);
-        exit;
+        return true;
+        //header('Location: /Fintrack/app/view/forgot-password.php', true, 303);
+        //exit;
 
     }
 }
