@@ -10,9 +10,9 @@
 
     <title>Welcome back | FinTrack</title>
 
-    <link rel="stylesheet" href="../../public/assets/css/reset.css">
-    <link rel="stylesheet" href="../../public/assets/css/login.css">
-    <link rel="stylesheet" href="../../public/assets/css/global.css">
+    <link rel="stylesheet" href="/Fintrack/public/assets/css/reset.css">
+    <link rel="stylesheet" href="/Fintrack/public/assets/css/login.css">
+    <link rel="stylesheet" href="/Fintrack/public/assets/css/global.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
 </head>
@@ -59,8 +59,19 @@
             </div>
 
         </div>
+        <!-- opt verify panel -->
         <div class="login_auth">
             <div class="input_field_area">
+                <div id="registration_dialog">
+                    <?php if (!empty($_SESSION['otp_error_message'])): ?>                    <div role="alert">
+                        <p class="error_registration">
+                            <?= htmlspecialchars(
+                            $_SESSION['otp_error_message'],
+                            ENT_QUOTES,
+                            'UTF-8'
+                            ) ?>
+                    <?php endif; ?>
+                </div>
                 <form action="/Fintrack/public/otp_verify.php" method="POST">
                     <h1><b>Verify your email </b></h1>
                     <br>

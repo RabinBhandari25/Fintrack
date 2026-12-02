@@ -1,0 +1,63 @@
+main *{
+    /* border: 1px solid black; */
+    box-sizing: border-box;
+
+}
+.side_panel{
+    width: 20vw;
+    height: 100vh;
+    position: fixed;
+    background-color: var(--blue);
+    color: white;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px;
+
+}
+.intro_name{
+    display: flex;
+    gap: 16px;
+    font-size: clamp(1.375rem, 2.25vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+.side_panel a{
+    color: white;
+    text-decoration: none;
+}
+.active,
+.user_profile{
+    background-color: white;
+    padding: 8px;
+    border-radius: 8px;
+    a{
+        color: var(--blue);
+
+    }
+}
+.view_list{
+    display: flex;
+    flex-direction: column;
+    font-size: 24px;
+    gap: 20px;
+}
+
+.user_profile{
+    display: flex;
+    justify-content: space-between;
+    font-size: 24px;
+    color: var(--blue);
+
+
+
+}
+
+
+.main_content{
+    width: 80vw;
+    position: absolute;
+    right: 0;
+    top: 0;
+}

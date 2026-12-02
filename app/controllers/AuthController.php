@@ -26,6 +26,7 @@
  */
 require_once __DIR__ . "/../models/Users.php";
 require_once __DIR__ . "/../../services/OTPService.php";
+require_once __DIR__ . '/../core/Session.php';
 
 class AuthController{
 
@@ -34,12 +35,8 @@ public function showRegister(
     array $old = [] ): void {
 
     /**
-     * we need this method to display the result of the account creation
+     * we need this method to display any error during account creation
      */
-
-    if (empty($_SESSION['csrf_token'])) {
-        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-    }
 
     $success = $_SESSION['registration_success'] ?? false;
     unset($_SESSION['registration_success']);
@@ -48,25 +45,7 @@ public function showRegister(
     require __DIR__ . '/../view/register_new_user.php';
 }
 
-public function register(): void{
-
-        $submittedToken = $_POST['csrf_token'] ?? '';
-
-        if (
-            !is_string($submittedToken) ||
-            !isset($_SESSION['csrf_token']) ||
-            !hash_equals(
-                $_SESSION['csrf_token'],
-                $submittedToken
-            )
-        ) {
-            http_response_code(400);
-
-            $this->showRegister([
-                'Form expired. Please try again.'
-            ]);
-            return;
-        }
+public function register(): void{   
 
         $first_name = trim($this->input('first_name'));
         $last_name = trim($this->input('last_name'));
@@ -177,9 +156,7 @@ public function register(): void{
 
 
         try {
-
-
-
+            
             OTPService::send();
             header('Location: /Fintrack/app/view/verify.php', true, 303);
             exit;
@@ -206,6 +183,39 @@ public function register(): void{
                is_string($_POST[$key])
             ? $_POST[$key]
             : '';
+    }
+
+    public function login(): void{
+        $email = strtolower(trim($this->input('email')));
+        $password = $this->input('password');
+
+        $user = Users::findByEmail($email);
+        if (
+            $user &&
+            password_verify($password, $user['password_hash']) &&
+            !empty($user['email_verified_at'])
+        ) {
+            session_regenerate_id(true);
+
+            $userId = (int) $user['user_id'];
+            $_SESSION = [
+                'user_id' => $userId,
+                'csrf_token' => bin2hex(random_bytes(32))
+            ];
+
+            if (isset($_POST['remember_me'])) {
+                Session::rememberMe($userId);
+            }
+
+            header(
+                'Location: /Fintrack/app/view/dashboard.php',
+                true,
+                303
+            );
+            exit;
+        }
+            $error = "Invalid credentials or unverified account.";
+            require __DIR__ . '/../view/login.php';
     }
 }
 

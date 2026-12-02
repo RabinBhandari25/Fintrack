@@ -10,9 +10,9 @@
 
     <title>Welcome back | FinTrack</title>
 
-    <link rel="stylesheet" href="../../public/assets/css/reset.css">
-    <link rel="stylesheet" href="../../public/assets/css/login.css">
-    <link rel="stylesheet" href="../../public/assets/css/global.css">
+    <link rel="stylesheet" href="/Fintrack/public/assets/css/reset.css">
+    <link rel="stylesheet" href="/Fintrack/public/assets/css/login.css">
+    <link rel="stylesheet" href="/Fintrack/public/assets/css/global.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
 </head>
@@ -60,6 +60,8 @@
 
         </div>
         <div class="login_auth">
+        <form action="/Fintrack/public/login.php" method="POST">
+
             <div class="input_field_area">
                 <h1><b>Welcome back</b></h1>
 
@@ -76,6 +78,7 @@
                 autocomplete="email"
                 >
                 <br>
+
                 <p>Password</p>
                 <br>
                 <input
@@ -87,11 +90,25 @@
                 required
                 >
                 <br>
+                <input type="hidden" 
+                name="csrf_token"
+                value="<?= $_SESSION['csrf_token'] ?>">
+                <label>
+                    <input
+                        type="checkbox"
+                        name="remember_me"
+                        value="1"
+                    >
+                    Remember me
+                </label>
+                
                 <a href="forgot-password.php">Forget password?</a>
                 <br>
                 <button> Log in</button>
+        </form>
                 <br>
-                <div class="login-divider">or</div>                <br>
+                <div class="login-divider">or</div>               
+                <br>
                 <button class="google"> 
                     <i class="fa-brands fa-google" rgb(255, 255, 255);"></i>
                     Google

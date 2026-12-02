@@ -24,7 +24,7 @@ class OTPService
             $email,
             'FinTrack - Email Verification',
             "Your verification code is: $otp\n"
-            . "This OTP will expire i 10 min."
+            . "This OTP will expire in 10 min."
         );
 
     }
@@ -35,7 +35,8 @@ class OTPService
             time() >= $_SESSION['otp_expires_at'] ||
             $_SESSION['otp_attempts'] >= 3
         ) {
-            echo "OTP expired or invalid.";
+            $_SESSION['otp_error_message'] ="OTP expired or invalid.";
+            require_once __DIR__ . "/../app/view/verify.php";
 
         } elseif (
             is_string($enteredOtp) &&
@@ -47,12 +48,13 @@ class OTPService
                 $_SESSION['otp_attempts']
             );
 
-            echo "Email verified successfully!";
-
+            return true;
         } else {
             $_SESSION['otp_attempts']++;
+            $_SESSION['otp_error_message'] ="Incorrect OTP!";
+            require_once __DIR__ . "/../app/view/verify.php";
 
-            echo "Incorrect OTP!";
+
         }
     }
 }

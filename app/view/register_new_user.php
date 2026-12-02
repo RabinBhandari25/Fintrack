@@ -87,7 +87,6 @@
             <form action="register.php" method="POST"> 
                 <h1><b>Create Account</b></h1>
                 <p>Get started with clear view of your financial world.</p>
-
                 <input
                 type="hidden"
                 name="csrf_token"

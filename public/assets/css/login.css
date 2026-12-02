@@ -41,9 +41,8 @@ main{
         width: 80%;
     }
 
-    h1{        width: 80%;
-
-    
+    h1{        
+        width: 80%;
         font-size: clamp(1.5rem, 4vw, 3rem);
         font-weight: bold;
         line-height: 1.08;
